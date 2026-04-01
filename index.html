@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>하나시네마 - 현재 상영작</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="landing" id="landing">
+      <header class="landingTopbar">
+        <div class="brand" id="brandText">하나시네마</div>
+        <div class="landingMiniText" id="landingMiniText">NOW PLAYING EXPERIENCE</div>
+      </header>
+
+      <section class="landingHero">
+        <div class="landingText">
+          <div class="heroBadge" id="landingBadge">WELCOME</div>
+
+          <h1 id="landingTitle">
+            평생을 함께 하는 무비파트너
+            <br />
+            <span class="brandHighlight" id="landingBrandHighlight">하나시네마</span>입니다.
+          </h1>
+
+          <p id="landingDesc">
+            차분하고 세련된 화면에서 최신 상영 영화 정보를 한눈에 확인해보세요.
+          </p>
+
+          <button class="enterButton" id="enterButton" type="button">입장하기</button>
+        </div>
+
+        <div class="floatingCards" aria-hidden="true">
+          <div class="floatingCard fc1"></div>
+          <div class="floatingCard fc2"></div>
+          <div class="floatingCard fc3"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="appShell is-hidden" id="appShell">
+      <header class="topbar">
+        <div class="brand" id="appBrandText">하나시네마</div>
+
+        <nav class="navMenu">
+          <a href="#" id="partnerMenu">하나제휴</a>
+          <a href="#" id="movieMenu">현재상영작</a>
+          <a href="#" id="bookingMenu">예매하기</a>
+          <a href="#" id="loginMenu">로그인</a>
+        </nav>
+
+        <div class="topbarRight">
+          <div class="langSwitcher">
+            <button type="button" class="langButton is-active" data-lang="ko">KO</button>
+            <button type="button" class="langButton" data-lang="en">EN</button>
+            <button type="button" class="langButton" data-lang="ja">JP</button>
+            <button type="button" class="langButton" data-lang="ar">AR</button>
+          </div>
+
+          <div class="status" id="status">불러오는 중...</div>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="hero" id="movieHero">
+          <div class="heroBadge" id="movieHeroBadge">NOW PLAYING</div>
+          <h1 id="movieHeroTitle">현재 상영작 안내</h1>
+          <p id="movieHeroDesc">최신 상영 영화 정보를 한눈에 확인해보세요.</p>
+        </section>
+
+        <section class="gridWrap" id="movieSection">
+          <div class="grid" id="movieGrid" aria-live="polite"></div>
+
+          <div class="loadingHint" id="loadingHint" hidden>
+            영화 목록을 불러오는 중입니다...
+          </div>
+
+          <div class="errorBox" id="errorBox" hidden></div>
+        </section>
+
+        <section class="partnerPage is-hidden" id="partnerPage">
+          <div class="partnerHero">
+            <div class="heroBadge" id="partnerHeroBadge">HANA PARTNERSHIP</div>
+            <h1 id="partnerHeroTitle">하나제휴 혜택 안내</h1>
+            <p id="partnerHeroDesc">
+              하나시네마에서 제공하는 제휴 할인 정보를 확인해보세요.
+              결제 수단이나 인증 방식에 따라 다양한 혜택을 이용하실 수 있습니다.
+            </p>
+          </div>
+
+          <div class="partnerGrid">
+            <article class="partnerCard">
+              <div class="partnerCardBadge" data-i18n="partnerBadge1">제휴 01</div>
+              <h2 data-i18n="partnerTitle1">나라사랑카드 사용 할인</h2>
+              <p class="partnerDesc" data-i18n="partnerDesc1">
+                나라사랑카드로 영화 티켓을 결제하는 고객에게 특별 할인 혜택을 제공합니다.
+              </p>
+
+              <ul class="partnerList">
+                <li data-i18n="partnerList1_1">온라인 예매 및 현장 결제 모두 적용 가능</li>
+                <li data-i18n="partnerList1_2">1일 1회, 월 최대 4회 할인</li>
+                <li data-i18n="partnerList1_3">특별관 및 일부 기획전은 제외될 수 있음</li>
+              </ul>
+
+              <div class="partnerInfoBox">
+                <span class="partnerInfoLabel" data-i18n="partnerBenefitLabel">혜택 예시</span>
+                <strong class="partnerInfoValue" data-i18n="partnerValue1">일반관 티켓 2,000원 할인</strong>
+              </div>
+            </article>
+
+            <article class="partnerCard">
+              <div class="partnerCardBadge" data-i18n="partnerBadge2">제휴 02</div>
+              <h2 data-i18n="partnerTitle2">하나금융그룹 임직원 할인</h2>
+              <p class="partnerDesc" data-i18n="partnerDesc2">
+                하나금융그룹 임직원 인증 시 영화 관람과 일부 매점 상품에 대한 우대 혜택을 제공합니다.
+              </p>
+
+              <ul class="partnerList">
+                <li data-i18n="partnerList2_1">사내 인증 또는 지정 코드 확인 필요</li>
+                <li data-i18n="partnerList2_2">본인 포함 동반 1인까지 적용 가능</li>
+                <li data-i18n="partnerList2_3">지점 및 시기별 운영 정책에 따라 달라질 수 있음</li>
+              </ul>
+
+              <div class="partnerInfoBox">
+                <span class="partnerInfoLabel" data-i18n="partnerBenefitLabel">혜택 예시</span>
+                <strong class="partnerInfoValue" data-i18n="partnerValue2">영화 3,000원 할인, 콤보 10% 할인</strong>
+              </div>
+            </article>
+
+            <article class="partnerCard">
+              <div class="partnerCardBadge" data-i18n="partnerBadge3">제휴 03</div>
+              <h2 data-i18n="partnerTitle3">하나고등학교 학생증 할인</h2>
+              <p class="partnerDesc" data-i18n="partnerDesc3">
+                하나고등학교 학생증을 제시하면 청소년 관람 할인 혜택을 받을 수 있습니다.
+              </p>
+
+              <ul class="partnerList">
+                <li data-i18n="partnerList3_1">학생증 실물 또는 모바일 인증 필요</li>
+                <li data-i18n="partnerList3_2">본인 1인에 한해 적용 가능</li>
+                <li data-i18n="partnerList3_3">시험기간 및 방학 시즌 추가 혜택 운영 가능</li>
+              </ul>
+
+              <div class="partnerInfoBox">
+                <span class="partnerInfoLabel" data-i18n="partnerBenefitLabel">혜택 예시</span>
+                <strong class="partnerInfoValue" data-i18n="partnerValue3">청소년 티켓 1,500원 할인</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="partnerNotice">
+            <h3 data-i18n="partnerNoticeTitle">이용 안내</h3>
+            <p data-i18n="partnerNoticeDesc">
+              제휴 혜택은 내부 정책에 따라 변경될 수 있으며, 중복 할인은 제한될 수 있습니다.
+              정확한 적용 여부는 예매 단계 또는 현장 매표소에서 확인해주세요.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        데이터 제공:
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">
+          The Movie Database (TMDB)
+        </a>
+      </footer>
+    </div>
+
+    <div class="loginModal" id="loginModal" hidden>
+      <div class="loginModalOverlay" id="loginModalOverlay"></div>
+
+      <div
+        class="loginModalContent"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginModalTitle"
+      >
+        <button
+          class="loginModalClose"
+          id="loginModalClose"
+          type="button"
+          aria-label="로그인 창 닫기"
+        >
+          ×
+        </button>
+
+        <div class="loginModalBadge" id="loginModalBadge">LOGIN</div>
+        <h2 id="loginModalTitle">하나시네마 로그인</h2>
+        <p class="loginModalDesc" id="loginModalDesc">아이디와 비밀번호를 입력해주세요.</p>
+
+        <form class="loginForm" id="loginForm">
+          <div class="loginField">
+            <label for="loginId" id="loginIdLabel">아이디</label>
+            <input
+              type="text"
+              id="loginId"
+              name="loginId"
+              placeholder="아이디를 입력하세요"
+            />
+          </div>
+
+          <div class="loginField">
+            <label for="loginPassword" id="loginPasswordLabel">비밀번호</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="loginPassword"
+              placeholder="비밀번호를 입력하세요"
+            />
+          </div>
+
+          <button class="loginSubmitButton" type="submit" id="loginSubmitText">
+            로그인
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
