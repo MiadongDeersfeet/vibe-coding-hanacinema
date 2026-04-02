@@ -1,4 +1,4 @@
-const API_KEY = "43960b1034d75c5ca7994ba5ad444702";
+const API_KEY = "";
 const API_URL = "https://api.themoviedb.org/3/movie/now_playing";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 const TMDB_DETAIL_BASE = "https://www.themoviedb.org/movie";
